@@ -1,0 +1,103 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --electric-1:#00c6ff;
+  --electric-2:#007bff;
+  --bg-dark:#001022;
+  --glass:rgba(255,255,255,0.06);
+  --bg-base: #000;
+  --text-color: #eaf9ff;
+  --card-bg: linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));
+  --card-border: rgba(0,198,255,0.12);
+  --btn-primary-start: linear-gradient(90deg,var(--electric-1),var(--electric-2));
+  --btn-secondary: rgba(255,255,255,0.03);
+  --btn-stop: linear-gradient(90deg,#ff4d6d,#ff7ab6);
+}
+html,body{height:100%;font-family:'Poppins',sans-serif}
+body{
+  background:var(--bg-base);
+  color:var(--text-color);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.bg-gradient{
+  position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(120deg,var(--electric-2),var(--electric-1),#003366);
+  background-size:300% 300%;
+  filter:brightness(0.9);
+  animation:moveBg 10s ease infinite;
+}
+.app{width:100%;max-width:820px;display:flex;flex-direction:column;align-items:center}
+.card{
+  width:100%;max-width:520px;padding:28px;border-radius:16px;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  box-shadow:0 8px 30px rgba(0,0,0,0.6),0 0 40px rgba(0,150,255,0.06) inset;
+  backdrop-filter:blur(10px) saturate(120%);
+}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.header-left{display:flex;flex-direction:column;align-items:flex-start}
+.header h2{font-size:20px;margin-bottom:4px;text-shadow:0 0 8px rgba(0,198,255,0.12)}
+.header .sub{font-size:13px;color:rgba(230,250,255,0.8)}
+.header-right{display:flex;gap:8px;align-items:center}
+.theme-toggle{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:8px;cursor:pointer;color:var(--text-color);font-size:16px}
+.theme-toggle:hover{box-shadow:0 6px 18px rgba(0,0,0,0.4);transform:translateY(-3px)}
+.display{
+  font-family:monospace;
+  font-size:44px;text-align:center;padding:20px;margin:6px 0 18px;
+  border-radius:12px;color:var(--electric-1);
+  text-shadow:0 0 8px rgba(0,198,255,0.3),0 0 30px rgba(0,120,255,0.12);
+  background:linear-gradient(180deg,rgba(0,0,0,0.12),rgba(0,0,0,0.06));
+  box-shadow:0 6px 30px rgba(0,150,255,0.06);
+}
+.controls{display:flex;gap:12px;justify-content:center;margin-bottom:18px}
+.btn{padding:12px 18px;border-radius:10px;border:none;cursor:pointer;font-weight:600;font-size:15px;color:#002233;background:transparent;transition:transform .18s cubic-bezier(.2,.9,.2,1),box-shadow .18s ease,background .28s ease,color .28s ease}
+.btn:disabled{opacity:0.45;cursor:not-allowed}
+.btn.primary{background:var(--btn-primary-start);color:#fff;box-shadow:0 6px 24px rgba(0,198,255,0.18),0 0 18px rgba(0,140,255,0.08)}
+.btn:not(.primary){background:var(--btn-secondary);color:var(--electric-1);box-shadow:0 6px 18px rgba(0,0,0,0.4)}
+.btn:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,198,255,0.18),0 0 26px rgba(0,140,255,0.12)}
+.btn.stop{background:var(--btn-stop);color:#fff;box-shadow:0 8px 30px rgba(255,80,120,0.18),0 0 26px rgba(255,120,170,0.08)}
+.btn.stop:hover:not(:disabled){box-shadow:0 14px 44px rgba(255,80,120,0.24),0 0 36px rgba(255,120,170,0.14);transform:translateY(-4px) scale(1.02)}
+/* active/pressed */
+.btn:active:not(:disabled){transform:translateY(-1px) scale(.985)}
+/* smoother disabled */
+.btn:disabled{pointer-events:none;filter:grayscale(.05)}
+.laps{max-height:260px;overflow:auto;padding:8px 4px;border-radius:10px}
+.laps .lap{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;margin:8px 0;background:linear-gradient(90deg,rgba(0,198,255,0.06),rgba(0,120,255,0.03));border-left:4px solid var(--electric-1);box-shadow:0 6px 18px rgba(0,0,0,0.4);opacity:0;transform:translateY(6px);animation:lapIn .28s forwards}
+
+@keyframes lapIn{to{opacity:1;transform:none}}
+.laps .lap .index{opacity:0.85;color:rgba(230,250,255,0.85)}
+.laps .lap .time{font-family:monospace;color:var(--electric-1);font-weight:600}
+.credit{margin-top:16px;color:rgba(230,250,255,0.6);font-size:13px}
+
+/* subtle pulse for primary button to make UI pop */
+.btn.primary{animation:softPulse 3s ease-in-out infinite}
+@keyframes softPulse{0%{transform:translateY(0)}50%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+
+/* small screens */
+@media (max-width:520px){
+  .display{font-size:32px;padding:14px}
+  .card{padding:18px}
+  .controls{flex-direction:column}
+  .btn{width:100%}
+}
+
+/* LIGHT THEME OVERRIDES */
+body[data-theme="light"]{
+  --electric-1:#0066ff;
+  --electric-2:#00aaff;
+  --bg-base: linear-gradient(120deg,#f7fbff,#e8f3ff);
+  --text-color: #03203c;
+  --card-bg: linear-gradient(180deg, #ffffff, #f4fbff);
+  --card-border: rgba(0,120,255,0.12);
+}
+
+@keyframes moveBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* transition helper when toggling themes */
+body.theme-transition .card,
+body.theme-transition .display,
+body.theme-transition .btn,
+body.theme-transition .bg-gradient{transition:background .36s ease,color .36s ease,box-shadow .36s ease}
